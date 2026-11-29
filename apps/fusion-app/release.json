@@ -1,11 +1,11 @@
 {
   "formatVersion": 1,
   "state": "candidate",
-  "sourceIdentity": "sha256:bb63a4dc6e4019012c2e9b66b2f2b90d05b8090f36b09cbb8cc5a498a5834fbd",
+  "sourceIdentity": "sha256:b33ce68342e4cb3fedecd766f1ddf5fed91930fe7495a55d4a8819d13caa2c4d",
   "artifact": {
     "filename": "fusion-app.sb3",
-    "sha256": "9cde64867c11e02aaaeb260f75f0c87a11c3086a4af4eb3398cc8ac92745e346",
-    "size": 8407799
+    "sha256": "fe46653c9b26440c38669fb507635d8aa01cd29e7ff5f06f34bb7e0d28025bb3",
+    "size": 8428461
   },
   "publication": {}
 }

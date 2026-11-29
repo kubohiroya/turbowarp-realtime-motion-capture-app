@@ -17,9 +17,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-title-menu",
-        "version": "0.8.3",
+        "version": "0.10.4",
         "artifact": "dist/turbowarp-title-menu.js",
-        "integrity": "sha256-3h/tVLHSWcz1qXWLHJBkztpC0AUtlguHctrFba9oRDU=",
+        "integrity": "sha256-KWWRk+KZiooP4KnidhmLddimFPPpqaXRcCW5FYWjiaE=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyaturbowarptitlemenu.manifest.json",
