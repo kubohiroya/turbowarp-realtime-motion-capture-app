@@ -17,9 +17,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-title-menu",
-        "version": "0.8.3",
+        "version": "0.10.4",
         "artifact": "dist/turbowarp-title-menu.js",
-        "integrity": "sha256-3h/tVLHSWcz1qXWLHJBkztpC0AUtlguHctrFba9oRDU=",
+        "integrity": "sha256-KWWRk+KZiooP4KnidhmLddimFPPpqaXRcCW5FYWjiaE=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyaturbowarptitlemenu.manifest.json",
@@ -57,9 +57,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-zxing",
-        "version": "0.11.1",
+        "version": "0.11.2",
         "artifact": "dist/zxing.js",
-        "integrity": "sha256-jWGV4OSMVc1UliPTRzP0MZ5xfgbqKoASZvChSP8f/sE=",
+        "integrity": "sha256-S97U88N89GOBCsnPbytVx9OHEmv6xW+z+MXIt4hy8Us=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyazxing.manifest.json",
