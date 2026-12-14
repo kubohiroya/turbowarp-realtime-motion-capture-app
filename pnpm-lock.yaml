@@ -34,8 +34,8 @@ importers:
         specifier: 0.11.2
         version: 0.11.2(react@18.3.1)
       '@kubohiroya/turbowarp-local-preview':
-        specifier: 0.3.0
-        version: 0.3.0
+        specifier: 0.3.2
+        version: 0.3.2
       '@kubohiroya/turbowarp-realtime-motion-capture':
         specifier: 0.13.2
         version: 0.13.2(@kubohiroya/turbowarp-aframe@0.14.2(react@18.3.1))(@kubohiroya/turbowarp-webrtc@0.9.1)(@kubohiroya/turbowarp-zxing@0.11.2(@kubohiroya/turbowarp-camera-source@0.25.1)(@types/emscripten@1.41.6))(@mediapipe/pose@0.5.1675469404)(@tensorflow/tfjs-backend-wasm@4.22.0(@tensorflow/tfjs-core@4.22.0))(@tensorflow/tfjs-backend-webgl@4.22.0(@tensorflow/tfjs-core@4.22.0))(react@18.3.1)
@@ -296,9 +296,9 @@ packages:
     resolution: {integrity: sha512-/RfNPvFGFskDPTIo1rzNCdfkNVp7XdyIPG0TGqRR09CHm5eonJPfDanDvNFQcsUIuPfnlUyVaYJXDUiqzpgHDA==}
     engines: {node: '>=24'}
 
-  '@kubohiroya/turbowarp-local-preview@0.3.0':
-    resolution: {integrity: sha512-0xpTfxW75TrrUyGyBS4VKclrt9yrE9LVi1MLqXllH1ZXwZfHTWG3Cc4OTwTeZHyk16ZtaMBHRlOKLuvrANJzQg==}
-    engines: {node: '>=24'}
+  '@kubohiroya/turbowarp-local-preview@0.3.2':
+    resolution: {integrity: sha512-U96RAnmSjS1rRVkMgI/xqaSiVWcgpj5J4j6GBJy6i/OUI8iYsyVHG2tSh/9h+Ci+aJwync3jJqUnxvR2q9jjKA==}
+    engines: {node: ^22.18.0 || >=24}
 
   '@kubohiroya/turbowarp-named-data@0.9.0':
     resolution: {integrity: sha512-Kk9wWQd8DORKXAwGNcDcdlvPQNtFKJQFv/ltM9l4CTFUkEXfVrGgrTz+pJuSwLhE3QDXDi8ox+jvMKS+3qCS7w==}
@@ -2259,7 +2259,7 @@ snapshots:
 
   '@kubohiroya/turbowarp-extension-manifest@0.9.1': {}
 
-  '@kubohiroya/turbowarp-local-preview@0.3.0': {}
+  '@kubohiroya/turbowarp-local-preview@0.3.2': {}
 
   '@kubohiroya/turbowarp-named-data@0.9.0': {}
 
