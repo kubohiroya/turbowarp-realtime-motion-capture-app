@@ -17,9 +17,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-title-menu",
-        "version": "0.10.4",
+        "version": "0.11.2",
         "artifact": "dist/turbowarp-title-menu.js",
-        "integrity": "sha256-KWWRk+KZiooP4KnidhmLddimFPPpqaXRcCW5FYWjiaE=",
+        "integrity": "sha256-+El4bWNbBhEhIhi2OrfipDJOjzJ2yfS64oJp41wtNc4=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyaturbowarptitlemenu.manifest.json",
@@ -37,9 +37,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-camera-source",
-        "version": "0.25.1",
+        "version": "0.26.2",
         "artifact": "dist/camera-source.js",
-        "integrity": "sha256-bcwKcQFN13SOTrQUV+3zR1tZ1RZZRlWl62uGV75yCiM=",
+        "integrity": "sha256-3b7lRnz/wH886orttlkiKHgZ1EXXPPj5LchpyoJMxJ8=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyacamerasource.manifest.json",
@@ -57,7 +57,7 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-time-space-sync",
-        "version": "0.8.2",
+        "version": "0.8.5",
         "artifact": "dist/time-space-sync.js",
         "integrity": "sha256-qMTc4x/Qc6kQhVSCmsBWWXPnYAvViPz2iE4FgYCbLD4=",
         "apiManifest": {
@@ -77,9 +77,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-yaml-json",
-        "version": "0.12.2",
+        "version": "0.12.5",
         "artifact": "dist/turbowarp-yaml-json.js",
-        "integrity": "sha256-OtcGD6yO65LWzP72N2dmlZFoLyWt8QbVZgUXaeblnno=",
+        "integrity": "sha256-8H8vY6+MEYzp9HI8KareqzqQ6DUzhWGwex+m3AixGsQ=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyayamljson.manifest.json",
@@ -97,7 +97,7 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-realtime-motion-capture",
-        "version": "0.13.2",
+        "version": "0.14.0",
         "artifact": "dist/turbowarp-realtime-motion-capture.js",
         "integrity": "sha256-ZT7njoB7UngSc1HbP7lCQ82U7Fz981Vq+8AULFwzR2M=",
         "apiManifest": {
@@ -117,9 +117,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-aframe",
-        "version": "0.14.2",
+        "version": "0.14.4",
         "artifact": "dist/turbowarp-aframe.js",
-        "integrity": "sha256-fosvpUMfbKv6fgSN10DOabybDXpnkyVHXPMsXHSEsl0=",
+        "integrity": "sha256-YlAn2t7omuZ07oNHpXt0/KeX/914lljKfLtt8L463HQ=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/turbowarpaframe.manifest.json",
@@ -144,7 +144,7 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-diagnostic-overlay",
-        "version": "0.11.2",
+        "version": "0.11.4",
         "artifact": "dist/diagnostic-overlay.js",
         "integrity": "sha256-wsW4ja9Oo+7XD2mTnUbo3fuIeWgXYKG+scvMfJFXMss=",
         "apiManifest": {
