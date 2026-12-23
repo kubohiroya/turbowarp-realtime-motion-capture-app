@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "state": "candidate",
-  "sourceIdentity": "sha256:cfd8cf181b6ef361eca0e7aa16a1e0bdc58fad2f622f341263db04d0b09e67a7",
+  "sourceIdentity": "sha256:886d2b41b2e67fc026285cf1b70dfaa1b22cc42d6f655c29a0477835bb914148",
   "artifact": {
     "filename": "local-app.sb3",
     "sha256": "55bfc772d912292e48f65da38316f09f64fc1ef90965e795994561f2cd4db73a",

@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "state": "candidate",
-  "sourceIdentity": "sha256:cb799c4306ef75bed5a9debd0a86e1d0a5606b5eb7c1f5571c9efef08e83faca",
+  "sourceIdentity": "sha256:eb5e58904d640340d1568de4a6e17caf83ce3d86cb428b6e77e247438f9a7039",
   "artifact": {
     "filename": "fusion-app.sb3",
     "sha256": "e049789614aacc5efacdf4eefdedc178c419404eec137238ebb25d6dcc60cb4f",
