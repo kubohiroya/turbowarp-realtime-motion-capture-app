@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "state": "candidate",
-  "sourceIdentity": "sha256:073f54324194222ec972b3985e80f8c54396513ec36478786c5a0d854b79a3b4",
+  "sourceIdentity": "sha256:82c2e6bc40abccaa01c54376881deb6ad1c531d43b923a5088559e41b45ec39a",
   "artifact": {
     "filename": "camera-app.sb3",
     "sha256": "c4c00a403a5c2b2e4559ee6898cabb4b26da8b6edde7c5c7f006208563803ba5",

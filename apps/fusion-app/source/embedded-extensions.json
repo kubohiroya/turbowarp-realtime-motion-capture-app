@@ -97,7 +97,7 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-webrtc-qrcode-pairing",
-        "version": "0.8.0",
+        "version": "0.8.1",
         "artifact": "dist/webrtc-qrcode-pairing.js",
         "integrity": "sha256-mI6qNYzUaG6ypVzMEO4l2PjVug4tELqTCR86Fg5MPUc=",
         "apiManifest": {
@@ -117,7 +117,7 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-time-space-sync",
-        "version": "0.8.5",
+        "version": "0.8.6",
         "artifact": "dist/time-space-sync.js",
         "integrity": "sha256-qMTc4x/Qc6kQhVSCmsBWWXPnYAvViPz2iE4FgYCbLD4=",
         "apiManifest": {
@@ -157,7 +157,7 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-realtime-motion-capture",
-        "version": "0.14.0",
+        "version": "0.14.1",
         "artifact": "dist/turbowarp-realtime-motion-capture.js",
         "integrity": "sha256-ZT7njoB7UngSc1HbP7lCQ82U7Fz981Vq+8AULFwzR2M=",
         "apiManifest": {
