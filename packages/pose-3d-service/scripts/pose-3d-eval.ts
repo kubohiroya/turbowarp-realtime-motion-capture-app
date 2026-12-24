@@ -10,16 +10,18 @@
  *     --cameras 4 --persons 3 --seconds 10 --implementation stub-normal
  */
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { constants, gunzipSync, gzipSync } from 'node:zlib';
+import { gzipSync } from 'node:zlib';
 import { evaluate, formatMetrics } from '../src/metrics.ts';
-import { replaySession } from '../src/replay.ts';
 import {
-  parseSession,
-  serializeSession,
-  type Session,
-} from '../src/session.ts';
+  replaySession,
+  SessionReplay,
+  type ReplayOptions,
+  type ReplayResult,
+} from '../src/replay.ts';
+import { serializeSession, type Session } from '../src/session.ts';
+import { readSessionFile } from './session-file.ts';
 import { generateScene, DEFAULT_SCENE } from '../src/synthetic.ts';
 import { IMPLEMENTATIONS, type ImplementationId } from '../src/contracts.ts';
 
@@ -60,15 +62,15 @@ async function main(argv: readonly string[]): Promise<number> {
     return 0;
   }
 
-  const session = options['session']
-    ? await readSession(options['session'])
-    : generateScene(sceneOptions(options)).session;
   const implementation = readImplementation(options['implementation']);
-  const replay = replaySession(session, {
+  const replayOptions: ReplayOptions = {
     ...(implementation ? { implementation } : {}),
     displayLeadUs: Number(options['lead-ms'] ?? 0) * 1000,
     predict: options['predict'] !== undefined,
-  });
+  };
+  const { session, replay } = options['session']
+    ? await replayFile(options['session'], replayOptions)
+    : replayScene(sceneOptions(options), replayOptions);
 
   if (command === 'replay') {
     const target = options['out'] ?? 'pose-3d-answers.json';
@@ -124,18 +126,39 @@ function readImplementation(
   return value as ImplementationId;
 }
 
-/** Reads a session, unpacking it when it is a finished recording from a venue. */
-async function readSession(path: string): Promise<Session> {
-  const bytes = await readFile(path);
-  // A take still running, or one a crash cut short, has no trailer; read it as far as it got.
-  const text = path.endsWith('.gz')
-    ? gunzipSync(bytes, { finishFlush: constants.Z_SYNC_FLUSH }).toString(
-        'utf8',
-      )
-    : bytes.toString('utf8');
-  const parsed = parseSession(text);
-  if (!parsed.ok) throw new Error(`${path}: ${parsed.reason}`);
-  return parsed.session;
+/**
+ * Replays a session file as it is read, unpacking it when it is a finished recording from a venue.
+ *
+ * The events go into the service as they are read and are not kept: a take at the host's limit is
+ * about 1.7 GB of lines, which neither one string nor the heap can hold.
+ */
+async function replayFile(
+  path: string,
+  options: ReplayOptions,
+): Promise<{
+  session: Pick<Session, 'producer' | 'configuration' | 'truth'>;
+  replay: ReplayResult;
+}> {
+  let replay: SessionReplay | undefined;
+  const read = await readSessionFile(path, {
+    onHeader: (header) => {
+      replay = new SessionReplay(header.configuration, options);
+    },
+    onEvent: (event) => replay?.event(event),
+  });
+  if (!read.ok) throw new Error(`${path}: ${read.reason}`);
+  if (replay === undefined)
+    throw new Error(`${path}: the session has no header.`);
+  return { session: read.session, replay: replay.result() };
+}
+
+/** Generates a scene and replays it, which is small enough to hold whole. */
+function replayScene(
+  scene: Parameters<typeof generateScene>[0],
+  options: ReplayOptions,
+): { session: Session; replay: ReplayResult } {
+  const { session } = generateScene(scene);
+  return { session, replay: replaySession(session, options) };
 }
 
 /** Writes what was asked for: compressed when the name says so, as the venue host's files are. */

@@ -16,7 +16,7 @@ import {
   type PoseFrame3DV2,
   type ServiceErrorCode,
 } from './contracts.ts';
-import type { Session } from './session.ts';
+import type { Session, SessionEvent } from './session.ts';
 
 export interface ServiceHandler {
   handle(message: unknown): unknown;
@@ -62,118 +62,151 @@ export function replaySession(
   session: Session,
   options: ReplayOptions = {},
 ): ReplayResult {
-  const service = options.service ?? new Pose3dService();
-  const nowMs = options.nowMs ?? defaultNowMs;
-  const configuration = options.implementation
-    ? { ...session.configuration, implementation: options.implementation }
-    : session.configuration;
-  const answers: ReplayAnswer[] = [];
-  const errors: Array<{ code: ServiceErrorCode; message: string }> = [];
-  const handleMs: number[] = [];
-  let id = 1;
-  let framesSent = 0;
-  let framesAccepted = 0;
-  let requests = 0;
-  let unanswered = 0;
+  const replay = new SessionReplay(session.configuration, options);
+  for (const event of session.events) replay.event(event);
+  return replay.result();
+}
 
-  const send = (message: unknown): unknown => {
-    const started = nowMs();
-    const answer = service.handle(message);
-    handleMs.push(nowMs() - started);
-    return answer;
-  };
+/**
+ * A replay fed one event at a time, for a session too large to hold (a venue take at the host's
+ * limit is about 1.7 GB of lines). `replaySession` is this over an event list, so both give the same
+ * answers for the same events.
+ */
+export class SessionReplay {
+  private readonly service: ServiceHandler;
+  private readonly nowMs: () => number;
+  private readonly options: ReplayOptions;
+  private readonly answers: ReplayAnswer[] = [];
+  private readonly errors: Array<{ code: ServiceErrorCode; message: string }> =
+    [];
+  private readonly handleMs: number[] = [];
+  private id = 1;
+  private framesSent = 0;
+  private framesAccepted = 0;
+  private requests = 0;
+  private unanswered = 0;
+  /** Why the service refused its configuration; nothing after that is sent. */
+  private readonly refused:
+    { code: ServiceErrorCode; message: string } | undefined;
 
-  const configured = send(request(id++, 'configure', configuration));
-  const checkedConfiguration = validateResponse(configured);
-  if (
-    !checkedConfiguration.ok ||
-    checkedConfiguration.value.type !== 'configured'
+  constructor(
+    configuration: Session['configuration'],
+    options: ReplayOptions = {},
   ) {
-    const reason = !checkedConfiguration.ok
+    this.options = options;
+    this.service = options.service ?? new Pose3dService();
+    this.nowMs = options.nowMs ?? defaultNowMs;
+    const configured = this.send(
+      request(
+        this.id++,
+        'configure',
+        options.implementation
+          ? { ...configuration, implementation: options.implementation }
+          : configuration,
+      ),
+    );
+    const checkedConfiguration = validateResponse(configured);
+    this.refused = !checkedConfiguration.ok
       ? {
           code: checkedConfiguration.code,
           message: checkedConfiguration.message,
         }
-      : {
-          code: 'invalid-response' as const,
-          message: `Expected configured, received ${checkedConfiguration.value.type}.`,
-        };
-    return {
-      answers: [],
-      displayLeadUs: options.displayLeadUs ?? 0,
-      framesSent: 0,
-      framesAccepted: 0,
-      requests: 0,
-      unanswered: 0,
-      errors: [reason],
-      handleMs,
-    };
+      : checkedConfiguration.value.type !== 'configured'
+        ? {
+            code: 'invalid-response' as const,
+            message: `Expected configured, received ${checkedConfiguration.value.type}.`,
+          }
+        : undefined;
   }
 
-  for (const event of session.events) {
+  event(event: SessionEvent): void {
+    if (this.refused !== undefined) return;
     if (event.type === 'frame2d') {
-      framesSent += 1;
+      this.framesSent += 1;
       const answer = validateResponse(
-        send(
-          request(id++, 'frame2d', {
+        this.send(
+          request(this.id++, 'frame2d', {
             cameraId: event.cameraId,
             frame: event.frame,
           }),
         ),
       );
       if (!answer.ok)
-        errors.push({ code: answer.code, message: answer.message });
-      else if (answer.value.type === 'accepted') framesAccepted += 1;
-      else if (answer.value.type === 'error') errors.push(answer.value.payload);
-      continue;
+        this.errors.push({ code: answer.code, message: answer.message });
+      else if (answer.value.type === 'accepted') this.framesAccepted += 1;
+      else if (answer.value.type === 'error')
+        this.errors.push(answer.value.payload);
+      return;
     }
-    requests += 1;
-    const raw = send(
-      request(id++, 'requestPose3d', {
+    this.requests += 1;
+    const raw = this.send(
+      request(this.id++, 'requestPose3d', {
         timestampUs: null,
         predictToUs:
-          options.predict === true
-            ? event.atUs + (options.displayLeadUs ?? 0)
+          this.options.predict === true
+            ? event.atUs + (this.options.displayLeadUs ?? 0)
             : null,
       }),
     );
     if (raw === null || raw === undefined) {
-      unanswered += 1;
-      continue;
+      this.unanswered += 1;
+      return;
     }
     const answer = validateResponse(raw);
     if (!answer.ok) {
-      errors.push({ code: answer.code, message: answer.message });
-      continue;
+      this.errors.push({ code: answer.code, message: answer.message });
+      return;
     }
     if (answer.value.type === 'error') {
-      errors.push(answer.value.payload);
-      continue;
+      this.errors.push(answer.value.payload);
+      return;
     }
     if (answer.value.type !== 'pose3d') {
-      errors.push({
+      this.errors.push({
         code: 'invalid-response',
         message: `Expected pose3d, received ${answer.value.type}.`,
       });
-      continue;
+      return;
     }
-    answers.push({
+    this.answers.push({
       atUs: event.atUs,
       frame: answer.value.payload,
-      handleMs: handleMs[handleMs.length - 1] ?? 0,
+      handleMs: this.handleMs[this.handleMs.length - 1] ?? 0,
     });
   }
 
-  return {
-    answers,
-    displayLeadUs: options.displayLeadUs ?? 0,
-    framesSent,
-    framesAccepted,
-    requests,
-    unanswered,
-    errors,
-    handleMs,
-  };
+  result(): ReplayResult {
+    const displayLeadUs = this.options.displayLeadUs ?? 0;
+    if (this.refused !== undefined) {
+      return {
+        answers: [],
+        displayLeadUs,
+        framesSent: 0,
+        framesAccepted: 0,
+        requests: 0,
+        unanswered: 0,
+        errors: [this.refused],
+        handleMs: this.handleMs,
+      };
+    }
+    return {
+      answers: this.answers,
+      displayLeadUs,
+      framesSent: this.framesSent,
+      framesAccepted: this.framesAccepted,
+      requests: this.requests,
+      unanswered: this.unanswered,
+      errors: this.errors,
+      handleMs: this.handleMs,
+    };
+  }
+
+  private send(message: unknown): unknown {
+    const started = this.nowMs();
+    const answer = this.service.handle(message);
+    this.handleMs.push(this.nowMs() - started);
+    return answer;
+  }
 }
 
 function defaultNowMs(): number {

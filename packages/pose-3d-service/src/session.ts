@@ -108,7 +108,7 @@ export function parseSession(
 }
 
 /** Whether a first line is the header of a session written as lines, whatever it says. */
-function isSessionHeaderLine(line: string): boolean {
+export function isSessionHeaderLine(line: string): boolean {
   const record = parseRecord(line);
   return record !== undefined && record['type'] === 'header';
 }

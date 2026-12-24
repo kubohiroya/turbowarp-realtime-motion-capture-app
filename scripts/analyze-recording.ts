@@ -14,11 +14,9 @@
  * figures for pasting into an issue.
  */
 
-import { readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
-import { constants, gunzipSync } from 'node:zlib';
 
-import { parseSession } from '../packages/pose-3d-service/src/session.ts';
+import { readSessionFile } from '../packages/pose-3d-service/scripts/session-file.ts';
 
 interface Frame {
   readonly atUs: number;
@@ -64,6 +62,16 @@ function quantiles(values: readonly number[]): Quantiles {
     p95: round(at(0.95)),
     max: round(sorted[sorted.length - 1] ?? 0),
   };
+}
+
+/**
+ * The largest value, or zero for none. Not `Math.max(...values)`: a long take has more frames per
+ * camera than a call can take as arguments.
+ */
+function largest(values: readonly number[]): number {
+  let result = 0;
+  for (const value of values) if (value > result) result = value;
+  return result;
 }
 
 function figuresFor(
@@ -114,7 +122,7 @@ function figuresFor(
         : Math.round((fps / askedFps) * 1000) / 10,
     intervalMs: interval,
     gaps: gaps.length,
-    longestGapMs: Math.round(Math.max(0, ...gaps)),
+    longestGapMs: Math.round(largest(gaps)),
     sequenceSkips,
     duplicates,
     latencyMs: quantiles(latencies.filter((value) => value >= 0)),
@@ -125,7 +133,7 @@ function figuresFor(
           Math.max(1, persons.length)) *
           100,
       ) / 100,
-    personsMax: Math.max(0, ...persons),
+    personsMax: largest(persons),
     framesWithoutPersons: persons.filter((value) => value === 0).length,
   };
 }
@@ -181,30 +189,26 @@ function parseArguments(argv: readonly string[]) {
 }
 
 async function analyze(path: string, askedFps: number | null) {
-  const bytes = await readFile(path);
-  // A take still running, or one a crash cut short, has no trailer: read it as far as it got.
-  const text = path.endsWith('.gz')
-    ? gunzipSync(bytes, { finishFlush: constants.Z_SYNC_FLUSH }).toString(
-        'utf8',
-      )
-    : bytes.toString('utf8');
-  const parsed = parseSession(text);
-  if (!parsed.ok) throw new Error(`${path}: ${parsed.reason}`);
+  // Read a line at a time and kept as a few numbers a frame: a take at the host's limit unpacks to
+  // more than one string can hold. One still running, or one a crash cut short, is read as far as it got.
   const byCamera = new Map<string, Frame[]>();
-  for (const event of parsed.session.events) {
-    if (event.type !== 'frame2d') continue;
-    const frame = event.frame as unknown as Record<string, unknown>;
-    const captureUs = Number(frame['captureTimestampUs']);
-    if (!(captureUs > 0)) continue;
-    const list = byCamera.get(event.cameraId) ?? [];
-    list.push({
-      atUs: event.atUs,
-      captureUs,
-      sequence: Number(frame['sequence']) || 0,
-      persons: Array.isArray(frame['persons']) ? frame['persons'].length : 0,
-    });
-    byCamera.set(event.cameraId, list);
-  }
+  const parsed = await readSessionFile(path, {
+    onEvent: (event) => {
+      if (event.type !== 'frame2d') return;
+      const frame = event.frame as unknown as Record<string, unknown>;
+      const captureUs = Number(frame['captureTimestampUs']);
+      if (!(captureUs > 0)) return;
+      const list = byCamera.get(event.cameraId) ?? [];
+      list.push({
+        atUs: event.atUs,
+        captureUs,
+        sequence: Number(frame['sequence']) || 0,
+        persons: Array.isArray(frame['persons']) ? frame['persons'].length : 0,
+      });
+      byCamera.set(event.cameraId, list);
+    },
+  });
+  if (!parsed.ok) throw new Error(`${path}: ${parsed.reason}`);
   const cameras = [...byCamera.entries()]
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([cameraId, frames]) => figuresFor(cameraId, frames, askedFps));

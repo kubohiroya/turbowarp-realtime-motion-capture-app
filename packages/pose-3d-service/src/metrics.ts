@@ -61,7 +61,8 @@ export interface TruthMetrics {
 const MINIMUM_CAMERAS = 2;
 
 export function evaluate(
-  session: Session,
+  /** Only what the metrics read, so a session streamed through the replay need not be held. */
+  session: Pick<Session, 'configuration' | 'truth'>,
   replay: ReplayResult,
 ): EvaluationMetrics {
   const base: EvaluationMetrics = {
