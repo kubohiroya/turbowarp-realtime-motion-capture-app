@@ -37,14 +37,14 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-camera-source",
-        "version": "0.26.2",
+        "version": "0.27.0",
         "artifact": "dist/camera-source.js",
-        "integrity": "sha256-3b7lRnz/wH886orttlkiKHgZ1EXXPPj5LchpyoJMxJ8=",
+        "integrity": "sha256-wztpnqg3R38QvSOpfFmQTw0i2FCK/AKcdVshjteDBv0=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyacamerasource.manifest.json",
           "formatVersion": 1,
-          "integrity": "sha256-QvTdKNrXCSMnJOuUEjo1IiJUUhqQ7MiYst0pfSTVojk="
+          "integrity": "sha256-+AnyQyhl5b+smwjblud9yWDnWEZrHAqEqVdJEJ6GkUQ="
         }
       }
     },

@@ -1,11 +1,11 @@
 {
   "formatVersion": 1,
   "state": "candidate",
-  "sourceIdentity": "sha256:82c2e6bc40abccaa01c54376881deb6ad1c531d43b923a5088559e41b45ec39a",
+  "sourceIdentity": "sha256:da3915fddbce0572f2239110b1a45dd8b061fdfcb1fa91db26e7f2ae189f92bc",
   "artifact": {
     "filename": "camera-app.sb3",
-    "sha256": "c4c00a403a5c2b2e4559ee6898cabb4b26da8b6edde7c5c7f006208563803ba5",
-    "size": 7882229
+    "sha256": "9679e03014d8f72880dbd3c3030dfc073cf4be32ca6df18f1023d3c79a9ba849",
+    "size": 7882472
   },
   "publication": {}
 }

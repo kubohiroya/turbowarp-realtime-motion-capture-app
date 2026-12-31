@@ -28,8 +28,8 @@ importers:
         specifier: 0.10.3
         version: 0.10.3(@kubohiroya/turbowarp-named-data@0.9.0)
       '@kubohiroya/turbowarp-camera-source':
-        specifier: 0.26.2
-        version: 0.26.2
+        specifier: 0.27.0
+        version: 0.27.0
       '@kubohiroya/turbowarp-diagnostic-overlay':
         specifier: 0.11.4
         version: 0.11.4(react@18.3.1)
@@ -38,7 +38,7 @@ importers:
         version: 0.3.2
       '@kubohiroya/turbowarp-realtime-motion-capture':
         specifier: 0.14.1
-        version: 0.14.1(@kubohiroya/turbowarp-aframe@0.14.4(react@18.3.1))(@kubohiroya/turbowarp-webrtc@0.9.2)(@kubohiroya/turbowarp-zxing@0.12.0(@kubohiroya/turbowarp-camera-source@0.26.2)(@types/emscripten@1.41.6))(@mediapipe/pose@0.5.1675469404)(@tensorflow/tfjs-backend-wasm@4.22.0(@tensorflow/tfjs-core@4.22.0))(@tensorflow/tfjs-backend-webgl@4.22.0(@tensorflow/tfjs-core@4.22.0))(react@18.3.1)
+        version: 0.14.1(@kubohiroya/turbowarp-aframe@0.14.4(react@18.3.1))(@kubohiroya/turbowarp-webrtc@0.9.2)(@kubohiroya/turbowarp-zxing@0.12.0(@kubohiroya/turbowarp-camera-source@0.27.0)(@types/emscripten@1.41.6))(@mediapipe/pose@0.5.1675469404)(@tensorflow/tfjs-backend-wasm@4.22.0(@tensorflow/tfjs-core@4.22.0))(@tensorflow/tfjs-backend-webgl@4.22.0(@tensorflow/tfjs-core@4.22.0))(react@18.3.1)
       '@kubohiroya/turbowarp-time-space-sync':
         specifier: 0.8.6
         version: 0.8.6(react@18.3.1)
@@ -50,13 +50,13 @@ importers:
         version: 0.9.2
       '@kubohiroya/turbowarp-webrtc-qrcode-pairing':
         specifier: 0.8.1
-        version: 0.8.1(@kubohiroya/turbowarp-camera-source@0.26.2)(@kubohiroya/turbowarp-webrtc@0.9.2)(@kubohiroya/turbowarp-zxing@0.12.0(@kubohiroya/turbowarp-camera-source@0.26.2)(@types/emscripten@1.41.6))
+        version: 0.8.1(@kubohiroya/turbowarp-camera-source@0.27.0)(@kubohiroya/turbowarp-webrtc@0.9.2)(@kubohiroya/turbowarp-zxing@0.12.0(@kubohiroya/turbowarp-camera-source@0.27.0)(@types/emscripten@1.41.6))
       '@kubohiroya/turbowarp-yaml-json':
         specifier: 0.12.5
         version: 0.12.5
       '@kubohiroya/turbowarp-zxing':
         specifier: 0.12.0
-        version: 0.12.0(@kubohiroya/turbowarp-camera-source@0.26.2)(@types/emscripten@1.41.6)
+        version: 0.12.0(@kubohiroya/turbowarp-camera-source@0.27.0)(@types/emscripten@1.41.6)
       '@kubohiroya/vite-plugin-turbowarp-extension':
         specifier: 1.0.2
         version: 1.0.2(vite@8.4.0(@types/node@24.19.4)(yaml@2.9.1))
@@ -270,6 +270,10 @@ packages:
 
   '@kubohiroya/turbowarp-camera-source@0.26.2':
     resolution: {integrity: sha512-2Xskx4CuwBl+vEEqbDLClgPo8Adwdlzrdi0qm0o/IV5g8J13c1J2ipWuZb+THRPfAY5HC4bbWzRlENW0WtQeCg==}
+    engines: {node: ^22.18.0 || >=24}
+
+  '@kubohiroya/turbowarp-camera-source@0.27.0':
+    resolution: {integrity: sha512-h0OCFz7HV/xT0bLSD2NAf2UqqNUAZw9jUrZhRAEWJrkXTRHeW8azI+g8n0NKmCCcJYTiLL0ed+BMQmsyFAOk6A==}
     engines: {node: ^22.18.0 || >=24}
 
   '@kubohiroya/turbowarp-diagnostic-overlay@0.11.4':
@@ -2242,6 +2246,8 @@ snapshots:
 
   '@kubohiroya/turbowarp-camera-source@0.26.2': {}
 
+  '@kubohiroya/turbowarp-camera-source@0.27.0': {}
+
   '@kubohiroya/turbowarp-diagnostic-overlay@0.11.4(react@18.3.1)':
     dependencies:
       '@kubohiroya/turbowarp-extension-data-editor': 0.11.5(react@18.3.1)
@@ -2273,7 +2279,7 @@ snapshots:
 
   '@kubohiroya/turbowarp-plus-editor-test@0.6.4': {}
 
-  '@kubohiroya/turbowarp-realtime-motion-capture@0.14.1(@kubohiroya/turbowarp-aframe@0.14.4(react@18.3.1))(@kubohiroya/turbowarp-webrtc@0.9.2)(@kubohiroya/turbowarp-zxing@0.12.0(@kubohiroya/turbowarp-camera-source@0.26.2)(@types/emscripten@1.41.6))(@mediapipe/pose@0.5.1675469404)(@tensorflow/tfjs-backend-wasm@4.22.0(@tensorflow/tfjs-core@4.22.0))(@tensorflow/tfjs-backend-webgl@4.22.0(@tensorflow/tfjs-core@4.22.0))(react@18.3.1)':
+  '@kubohiroya/turbowarp-realtime-motion-capture@0.14.1(@kubohiroya/turbowarp-aframe@0.14.4(react@18.3.1))(@kubohiroya/turbowarp-webrtc@0.9.2)(@kubohiroya/turbowarp-zxing@0.12.0(@kubohiroya/turbowarp-camera-source@0.27.0)(@types/emscripten@1.41.6))(@mediapipe/pose@0.5.1675469404)(@tensorflow/tfjs-backend-wasm@4.22.0(@tensorflow/tfjs-core@4.22.0))(@tensorflow/tfjs-backend-webgl@4.22.0(@tensorflow/tfjs-core@4.22.0))(react@18.3.1)':
     dependencies:
       '@kubohiroya/turbowarp-camera-source': 0.26.2
       '@kubohiroya/turbowarp-extension-data-editor': 0.11.5(react@18.3.1)
@@ -2289,7 +2295,7 @@ snapshots:
     optionalDependencies:
       '@kubohiroya/turbowarp-aframe': 0.14.4(react@18.3.1)
       '@kubohiroya/turbowarp-webrtc': 0.9.2
-      '@kubohiroya/turbowarp-zxing': 0.12.0(@kubohiroya/turbowarp-camera-source@0.26.2)(@types/emscripten@1.41.6)
+      '@kubohiroya/turbowarp-zxing': 0.12.0(@kubohiroya/turbowarp-camera-source@0.27.0)(@types/emscripten@1.41.6)
     transitivePeerDependencies:
       - '@mediapipe/pose'
       - '@tensorflow/tfjs-backend-wasm'
@@ -2318,13 +2324,13 @@ snapshots:
       '@kubohiroya/turbowarp-app-shell': 0.6.4
       '@kubohiroya/turbowarp-extension-loader': 0.19.2
 
-  '@kubohiroya/turbowarp-webrtc-qrcode-pairing@0.8.1(@kubohiroya/turbowarp-camera-source@0.26.2)(@kubohiroya/turbowarp-webrtc@0.9.2)(@kubohiroya/turbowarp-zxing@0.12.0(@kubohiroya/turbowarp-camera-source@0.26.2)(@types/emscripten@1.41.6))':
+  '@kubohiroya/turbowarp-webrtc-qrcode-pairing@0.8.1(@kubohiroya/turbowarp-camera-source@0.27.0)(@kubohiroya/turbowarp-webrtc@0.9.2)(@kubohiroya/turbowarp-zxing@0.12.0(@kubohiroya/turbowarp-camera-source@0.27.0)(@types/emscripten@1.41.6))':
     dependencies:
       '@kubohiroya/qrcode-structured-append': 0.3.0
     optionalDependencies:
-      '@kubohiroya/turbowarp-camera-source': 0.26.2
+      '@kubohiroya/turbowarp-camera-source': 0.27.0
       '@kubohiroya/turbowarp-webrtc': 0.9.2
-      '@kubohiroya/turbowarp-zxing': 0.12.0(@kubohiroya/turbowarp-camera-source@0.26.2)(@types/emscripten@1.41.6)
+      '@kubohiroya/turbowarp-zxing': 0.12.0(@kubohiroya/turbowarp-camera-source@0.27.0)(@types/emscripten@1.41.6)
 
   '@kubohiroya/turbowarp-webrtc@0.9.2': {}
 
@@ -2335,11 +2341,11 @@ snapshots:
       jsonc-parser: 3.3.1
       yaml: 2.9.1
 
-  '@kubohiroya/turbowarp-zxing@0.12.0(@kubohiroya/turbowarp-camera-source@0.26.2)(@types/emscripten@1.41.6)':
+  '@kubohiroya/turbowarp-zxing@0.12.0(@kubohiroya/turbowarp-camera-source@0.27.0)(@types/emscripten@1.41.6)':
     dependencies:
       zxing-wasm: 3.1.8(@types/emscripten@1.41.6)
     optionalDependencies:
-      '@kubohiroya/turbowarp-camera-source': 0.26.2
+      '@kubohiroya/turbowarp-camera-source': 0.27.0
     transitivePeerDependencies:
       - '@types/emscripten'
 
