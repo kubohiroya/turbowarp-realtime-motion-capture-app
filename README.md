@@ -70,6 +70,9 @@ source of truth for progress. Per-extension readiness is recorded in
 | fusion app | The fusion PC                               | Aggregates the 2D poses into a 3D pose and drives the avatar and the performance            |
 | local app  | A single PC with several USB cameras        | Runs the whole path in one SB3, from the cameras to the 3D avatars, and requires no pairing |
 
+Update the camera and fusion apps together from the same release. Both embed QR pairing 0.10.0.
+Its `twqr/3` format is incompatible with the `twqr/2` format in app release 0.6.13.
+
 The camera video itself is never sent over the ordinary communication path; it is processed inside
 each camera app. The plan is to connect cameras to the fusion app via QR codes as the standard path,
 with manual entry as the recovery path. The goal is a configuration that runs at a venue with no

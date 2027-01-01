@@ -6,8 +6,7 @@
  * blurred by focus and motion, washed out by a projector in a lit room, seen at an angle, and noisy.
  * This renders the code the way a camera would see it under those conditions and decodes it with the
  * same decoder the apps use (zxing-cpp, which turbowarp-zxing wraps), with the codes built the
- * way the pairing extension builds them: one Structured Append sequence per message, from
- * `@kubohiroya/qrcode-structured-append`, capped at a QR version, level M. What it reports, per
+ * way the pairing extension builds them, including the twqr/3 piece headers. What it reports, per
  * version cap, is how many codes a message takes and the smallest size, in pixels per module and in
  * pixels across, at which each condition still reads one of them.
  *
@@ -15,7 +14,7 @@
  * projector are for `docs/qr-pairing.md`'s procedure. What this gives is the size to aim for.
  *
  *   node --experimental-strip-types scripts/measure-qr.ts
- *   node --experimental-strip-types scripts/measure-qr.ts --length 1457 --level M --versions 15,20,40
+ *   node --experimental-strip-types scripts/measure-qr.ts --kind answer --length 1457 --level M --versions 10,15,20,40
  *
  * `--frame 1920x1080` for a 1080p camera, `--turn n` (degrees, default 5) and `--noise n` (fraction
  * of full scale, default 0.01) for the camera's own imperfections, `--clean` for the ideal image
@@ -25,8 +24,9 @@
 
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 
-import { createStructuredAppend } from '@kubohiroya/qrcode-structured-append';
+import { runnerImport } from 'vite';
 import { prepareZXingModule, readBarcodes } from 'zxing-wasm/reader';
 
 type Level = 'L' | 'M' | 'Q' | 'H';
@@ -41,12 +41,6 @@ let WIDTH = 1280;
 let HEIGHT = 720;
 /** The pairing extension keeps the quiet zone, four modules each side. */
 const QUIET = 4;
-/**
- * The header line a pairing message carries in front of the code (`twqr/2`): protocol, session,
- * peers, kind, message ID, reply-to, timestamp, length and hash. About 300 characters.
- */
-const HEADER =
-  'twqr/2\n{"sessionId":"00000000-0000-4000-8000-000000000000","senderPeerId":"fusion","targetPeerId":"camera-1","kind":"offer","messageId":"00000000-0000-4000-8000-000000000000.AAAAAAAAAAAA","replyTo":"","createdAt":1789000000000,"messageLength":1457,"messageHash":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}\n';
 
 function options(input: readonly string[]) {
   // `pnpm run measure:qr -- --json` passes the `--` through.
@@ -65,7 +59,11 @@ function options(input: readonly string[]) {
   const level = (values['level'] ?? 'M') as Level;
   if (!['L', 'M', 'Q', 'H'].includes(level))
     throw new Error(`Unknown level ${level}`);
+  const kind = values['kind'] ?? 'offer';
+  if (kind !== 'offer' && kind !== 'answer')
+    throw new Error(`Unknown kind ${kind}`);
   return {
+    kind,
     // An Offer measured in the browser was 1,457 characters, an Answer 1,334 to 1,508.
     length: Number(values['length'] ?? 1457),
     level,
@@ -76,13 +74,13 @@ function options(input: readonly string[]) {
     // About 2.5 grey levels: what a webcam's own processing leaves on a projected white area. Raise it
     // to see how much noise a dim venue, and a camera turning its gain up, costs.
     noise: Number(values['noise'] ?? ('clean' in values ? 0 : 0.01)),
-    // The pairing extension caps offers at 15 and answers at 20; 40 is one code for the whole offer.
-    versions: (values['versions'] ?? '15,20,40')
+    // Both apps use the default version cap of 10.
+    versions: (values['versions'] ?? '10,15,20,40')
       .split(',')
       .map(Number)
       .filter((value) => Number.isInteger(value) && value >= 1 && value <= 40),
     json: 'json' in values,
-  };
+  } as const;
 }
 
 const settings = options(process.argv.slice(2));
@@ -106,15 +104,14 @@ function seeded(seed: number): () => number {
   };
 }
 
-/** A pairing message of the given code length: the header line, then a base64url-like code. */
-function messageText(length: number, random: () => number): string {
+/** Repeatable base64url-like payload of the requested length. */
+function samplePayload(length: number, random: () => number): string {
   const alphabet =
     'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-  const code = Array.from(
+  return Array.from(
     { length: Math.max(1, length) },
     () => alphabet[Math.floor(random() * alphabet.length)],
   ).join('');
-  return `${HEADER}${code}`;
 }
 
 /**
@@ -277,13 +274,25 @@ for (const contrast of clean ? [1] : [1, 0.5, 0.25]) {
 }
 
 const random = seeded(1);
-const message = messageText(settings.length, random);
+const payload = samplePayload(settings.length, random);
+// The npm package ships the QR encoder as TypeScript with .js import specifiers.
+const {
+  module: { measuredCodes },
+} = await runnerImport<typeof import('./qr-transport.ts')>(
+  fileURLToPath(new URL('./qr-transport.ts', import.meta.url)),
+  {
+    configFile: false,
+    ssr: { noExternal: ['@kubohiroya/turbowarp-webrtc-qrcode-pairing'] },
+  },
+);
 const report = [];
 for (const maxVersion of settings.versions) {
-  const symbols = createStructuredAppend(message, {
-    level: settings.level,
+  const { text: message, symbols } = measuredCodes(
+    payload,
+    settings.kind,
+    settings.level,
     maxVersion,
-  });
+  );
   // The shares are balanced, so every code of a sequence has the same version; the first stands
   // for them all.
   const symbol = symbols[0]!;
@@ -355,6 +364,7 @@ if (settings.json) {
   console.log(
     JSON.stringify(
       {
+        kind: settings.kind,
         frame: `${WIDTH}x${HEIGHT}`,
         turnDegrees: settings.turnDegrees,
         noise: settings.noise,

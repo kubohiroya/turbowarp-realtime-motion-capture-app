@@ -27,7 +27,10 @@ application repositoryはSB3 script、アプリシェル、performance DSL、cal
 extension pin、配布artifactを所有する。`turbowarp-realtime-motion-capture`は再利用可能なmultiview固有処理を
 所有するが、完成品applicationは所有しない。
 
-## 現在のreadiness（2026-09-18確認）
+## 過去のreadiness（2026-09-18確認）
+
+現在の固定版は [extension-readiness.json](../config/extension-readiness.json) で確認できます。
+[QRペアリング](qr-pairing.md) は、camera app と fusion app の両方で 0.10.0 に更新しています。
 
 | 役割                  | package/version                                       | 状態  | 備考                                                                                                                                                             |
 | --------------------- | ----------------------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |

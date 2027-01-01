@@ -1,12 +1,17 @@
 # QRペアリング（M-07）
 
-camera appとfusion appを、QRコードの往復でWebRTC接続します。搬送形式、連結QRコード、hash、peerの対応、
-期限は[`turbowarp-webrtc-qrcode-pairing`](https://github.com/kubohiroya/turbowarp-webrtc-qrcode-pairing)
-0.2.3が担当し、このリポジトリのscriptは、QRを画面に出すこと、運用者のボタン操作を手順に変えること、
-読み取りの結果を表示することだけを担当します（`scripts/app-scripts/pairing.ts`）。
+camera appとfusion appを、QRコードの往復でWebRTC接続します。両方のSB3に
+[`turbowarp-webrtc-qrcode-pairing` 0.10.0](https://github.com/kubohiroya/turbowarp-webrtc-qrcode-pairing/blob/v0.10.0/README.ja.md)
+を同梱し、搬送形式、連結QRコード、peerの対応、期限の管理を任せます。
+アプリは画面表示、ボタン操作、読み取り結果の案内を担当します（`scripts/app-scripts/pairing.ts`）。
 
-OfferとAnswerは、それぞれ1つの連結QRコード（Structured Append、ISO/IEC 18004）として運びます。各QRは規格の
-headerに自分の位置と枚数を持つので、読む側は順番を問わずに集められます。
+**両端末を同時に更新してください。** 同じ配布版の `camera-app.sb3` と `fusion-app.sb3` を開き直し、
+新しいOfferから開始します。今回の `twqr/3` と、アプリ0.6.13が同梱した拡張0.9.1の `twqr/2` は
+相互運用できません。以前に撮影したQRは使えません。local appはペアリングを使いません。
+
+OfferとAnswerを連結QRコード（Structured Append、ISO/IEC 18004）で運びます。複数枚のときは
+各QRのデータの先頭5バイトがメッセージの識別子と開始位置を表し、順不同でも集められます。
+誤り訂正は各QRが担います。
 
 ## 操作
 
@@ -40,18 +45,20 @@ headerに自分の位置と枚数を持つので、読む側は順番を問わ�
 - 両SB3はステージだけのprojectなので、QRはスプライトではなく、app shellのQRパネル
   （`show QR image [IMAGE] caption [CAPTION] buttons [BUTTONS]`）に、ペアリング拡張が作るdata URIで
   表示します。白地・正方形・非平滑化で、quiet zoneを削りません。
-- QRの読取りはペアリング拡張が`turbowarp-zxing` 0.11.0（zxing-cpp）の`readFrame`で行い、連結QRコードの
+- QRの読取りはペアリング拡張が`turbowarp-zxing` 0.12.3（zxing-cpp）の`readFrame`で行い、連結QRコードの
   位置も受け取ります。sessionの間1つのcamera leaseを保持します。読取りのブロックは連結QRがそろうまで
   scriptを止めるため、読み取りのたびの状態の表示は、`pairing QR read report`を受け取った別のscriptが
   `pairing QR reads`の増加を見て行います（`PairingSteps.scanWithReport`／`readReportScript`）。
-- 1枚のQRのversionの上限は、ペアリング拡張の既定のまま（Offer 15、Answer 20）です。
+- 1枚のQRのversionの上限は、ペアリング拡張の既定のまま（Offer、Answerともに10）です。
 - QRには接続情報（SDP）そのものが入っています。ペアリング拡張は交換が終わった時点（接続、失敗、取消、
   期限切れ）で、作ったQRと受け取ったQRのデータを捨てます。アプリは接続したら`end pairing QR display`で
   表示を閉じ、QRパネルを隠します。アプリはZXingの結果をruntime variableで受け取らないため、Temporary Variables拡張への
   依存（#19）はこの経路にはありません。
-- WebRTCはcapability v3が必要なため、`turbowarp-webrtc`を0.4.0へ上げています。
+- WebRTCは`turbowarp-webrtc` 0.9.2のcapability v3を使います。
 
 ## feature flagと切戻し
+
+旧形式へ戻す場合は、両端末のSB3をアプリ0.6.13の組み合わせに戻し、Offerを作り直してください。
 
 `qrCourierPairing`（起動時固定）が両アプリで有効のときだけメニューに現れます。app shellはこの値を
 ペアリング拡張の`__TWQP_FEATURE_FLAGS__.qrCodePairing`へも書きます。切り戻すときは
@@ -127,14 +134,28 @@ manual pairingは、SB3をTurboWarpのエディタで開き、`turbowarp-webrtc`
 
 ### 机上の目安（`pnpm run measure:qr`）
 
-実機で試す前に、どのくらいの大きさで写れば読めるかを机上で見積もりました。ペアリング拡張と同じ作り方
-（`@kubohiroya/qrcode-structured-append`で作る連結QRコード、誤り訂正M、versionの上限つき）のQRを、カメラの
+実機で試す前に、どのくらいの大きさで写れば読めるかを机上で見積もります。固定したペアリング拡張の
+エンコーダーで作ったQR（誤り訂正M、versionの上限つき）を、カメラの
 画像のように描き（画像の中で5°回した上で、ぼかし・投影で薄まったコントラスト・カメラからの傾き・センサーの
 雑音1%を加える）、アプリと同じ復号器（`turbowarp-zxing`が使うzxing-cpp）で、連結QRの位置まで正しく
 読めるかを調べます。レンズの歪み、モアレ、露出の飛び、圧縮は入っていないので、実機はこれより厳しいと
 見てください。
 
-測ったのは、Offerの接続情報1,457文字にheaderを付けた1,766文字のメッセージです（ブラウザで作ったOfferは
+0.10.0では、接続情報を1,457文字、上限をversion 10にして次のコマンドで測定しました。
+シミュレーションは各方向の先頭の1枚を調べます。
+
+```sh
+pnpm run measure:qr -- --kind offer --versions 10
+pnpm run measure:qr -- --kind answer --versions 10
+```
+
+Offerはヘッダー込み1,698文字、Answerは1,740文字で、どちらも9枚です。720pで
+コントラスト、ぼかし、傾きを各3段階にした27条件のうち、両方向とも5 px/モジュール（静域込み325 px）
+で24条件、6 px/モジュール（390 px）で27条件を読めました。
+
+### 参考記録（旧形式での測定）
+
+以下の枚数・既定値と測定結果は旧版の記録です。測ったのは、Offerの接続情報1,457文字にheaderを付けた1,766文字のメッセージです（ブラウザで作ったOfferは
 これより少し短く、version 15で4枚でした）。条件は、コントラスト（1 / 0.5 / 0.25）× ぼかし（0 / 1 / 2 px）×
 カメラの傾き（0° / 30° / 45°）の27通りで、1モジュールあたりの画素数ごとに、27条件のうちいくつ読めたかを
 数えます。
@@ -171,7 +192,11 @@ manual pairingは、SB3をTurboWarpのエディタで開き、`turbowarp-webrtc`
 
 ## 検証の状況
 
-- 自動：`pnpm check`（app shellのQRパネル・フラグのテストを含む）。
+- 自動：`pnpm check` で両SB3の同梱版・ハッシュと送受信ブロック、local appの独立性を検査します。
+  測定用のOffer・Answerを逆順に組み立て、peer名・応答先・内容を照合します。
+
+### 参考記録（旧版でのブラウザー検証）
+
 - ブラウザ：ローカルホストで両アプリを別originに配信し、fusion appのOffer作成からcamera appのAnswer表示、
   fusion appでの接続成立、双方向のテストメッセージ、取消までをメニュー操作で通した。ただし
   ブラウザペインではカメラを使えないため、QRの読取りは表示中の画像をページ内でjsQRにかけ、
