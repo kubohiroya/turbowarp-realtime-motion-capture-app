@@ -1,11 +1,11 @@
 {
   "formatVersion": 1,
   "state": "candidate",
-  "sourceIdentity": "sha256:f983c09aab93864398713fcaf8f8bc7e11c660e50b2ecbacfe6dda4136ed8bc5",
+  "sourceIdentity": "sha256:37b375c16817f62857c51f4475f97030271ef6abf0da41d86e13a1f3e283f56b",
   "artifact": {
     "filename": "local-app.sb3",
-    "sha256": "bdc80a479a2bf0dc5c2369259fe66c241184f84b9c7a6c27d342c33ba1f2ff2a",
-    "size": 7541672
+    "sha256": "84e63682415042e8b4089d3ace4308e487b71ceca6519aa4c83f8473c1793fbd",
+    "size": 7541606
   },
   "publication": {}
 }
