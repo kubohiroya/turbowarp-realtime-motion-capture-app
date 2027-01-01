@@ -65,6 +65,9 @@ npm package `@kubohiroya/turbowarp-realtime-motion-capture-app`は、これら�
 | fusion app | 統合PC                                 | 2D姿勢を集約して3D姿勢へ統合し、アバターと演出を制御する           |
 | local app  | 複数のUSBカメラを接続した1台のPC       | カメラから3Dアバターまでを1つのSB3で通す。ペアリングを必要としない |
 
+QRペアリングでは、同じ配布版のcamera appとfusion appに同時に更新してください。
+両方に同梱した拡張0.10.0の `twqr/3` は、アプリ0.6.13の `twqr/2` と相互運用できません。
+
 カメラ映像そのものは通常の通信経路へ流さず、各camera app内で処理します。カメラとfusion appの接続は
 QRコードを標準経路、手動入力を復旧経路とする計画です。会場内でインターネット接続なしに運用できる
 構成を目標にしています。

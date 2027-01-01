@@ -37,9 +37,9 @@ import {
  * The QR courier pairing steps both applications share (M-07, issue #7).
  *
  * The fusion app is the hub: it projects the offer and reads the answer a courier carries on a phone.
- * The camera app reads the offer and shows its answer. Transport — the Structured Append codes,
- * hashes, peers, timeouts — belongs to `turbowarp-webrtc-qrcode-pairing`; these scripts only put its
- * codes on screen, turn the operator's button presses into steps, and say what each read was.
+ * The camera app reads the offer and shows its answer. `turbowarp-webrtc-qrcode-pairing` handles
+ * the twqr/3 message tags and offsets, Structured Append codes, peer identities and timeouts.
+ * These scripts display the codes, process button presses and report each read.
  *
  * The offer's codes cycle by themselves, because the camera app keeps reading and takes them in any
  * order. The answer's codes wait for the operator, because a person photographs each one.

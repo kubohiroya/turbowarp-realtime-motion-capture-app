@@ -97,14 +97,14 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-webrtc-qrcode-pairing",
-        "version": "0.9.1",
+        "version": "0.10.0",
         "artifact": "dist/webrtc-qrcode-pairing.js",
-        "integrity": "sha256-Um0sdOIQe6rQWFp4EMpjjd9MXVaNGN2bfbeqCDkjT3s=",
+        "integrity": "sha256-5wSEAGOuN3yF50aSLBRy9oWMZLdocv3te3cnyQeaLXE=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyawebrtcqrcodepairing.manifest.json",
           "formatVersion": 1,
-          "integrity": "sha256-2YqrWxMlRh0gcCPNsfq5X0M7X3odbaTHi8KVCEDnfU0="
+          "integrity": "sha256-wTrrP+XF/miz7ipCfZVyF9l/pMufUb+8AjLQcg3kLNI="
         }
       }
     },
