@@ -37,14 +37,14 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-camera-source",
-        "version": "0.26.2",
+        "version": "0.27.0",
         "artifact": "dist/camera-source.js",
-        "integrity": "sha256-3b7lRnz/wH886orttlkiKHgZ1EXXPPj5LchpyoJMxJ8=",
+        "integrity": "sha256-wztpnqg3R38QvSOpfFmQTw0i2FCK/AKcdVshjteDBv0=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyacamerasource.manifest.json",
           "formatVersion": 1,
-          "integrity": "sha256-QvTdKNrXCSMnJOuUEjo1IiJUUhqQ7MiYst0pfSTVojk="
+          "integrity": "sha256-+AnyQyhl5b+smwjblud9yWDnWEZrHAqEqVdJEJ6GkUQ="
         }
       }
     },
@@ -57,9 +57,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-zxing",
-        "version": "0.12.0",
+        "version": "0.12.3",
         "artifact": "dist/zxing.js",
-        "integrity": "sha256-jdtzHIbhfZT+hW5qQzrGNRYWeSF9TeQXeo+zn9bf7J8=",
+        "integrity": "sha256-KpjNOkyBUMvfhUAovBjbsd8fon/ZoXbpcpUQv7A58WU=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyazxing.manifest.json",
@@ -97,9 +97,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-webrtc-qrcode-pairing",
-        "version": "0.8.1",
+        "version": "0.9.1",
         "artifact": "dist/webrtc-qrcode-pairing.js",
-        "integrity": "sha256-mI6qNYzUaG6ypVzMEO4l2PjVug4tELqTCR86Fg5MPUc=",
+        "integrity": "sha256-Um0sdOIQe6rQWFp4EMpjjd9MXVaNGN2bfbeqCDkjT3s=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyawebrtcqrcodepairing.manifest.json",
@@ -117,9 +117,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-time-space-sync",
-        "version": "0.8.6",
+        "version": "0.8.8",
         "artifact": "dist/time-space-sync.js",
-        "integrity": "sha256-qMTc4x/Qc6kQhVSCmsBWWXPnYAvViPz2iE4FgYCbLD4=",
+        "integrity": "sha256-e7ckiy6Z8TZArGXNVxVWtw19bghUZwtYTDH4eBE1e3w=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyatimespacesync.manifest.json",
@@ -157,9 +157,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-realtime-motion-capture",
-        "version": "0.14.1",
+        "version": "0.15.2",
         "artifact": "dist/turbowarp-realtime-motion-capture.js",
-        "integrity": "sha256-ZT7njoB7UngSc1HbP7lCQ82U7Fz981Vq+8AULFwzR2M=",
+        "integrity": "sha256-JMu7RT1yZzczeEwYy9J2lWATKkSgPoLjIz/RS6EVbvM=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyarealtimemotioncapture.manifest.json",
