@@ -113,7 +113,7 @@ injects feature flags and provides the loading and error overlays.
 
 ## Layout and development
 
-Node.js >=24, pnpm 11.28.8.
+Node.js >=24, pnpm 12.31.0.
 
 ```bash
 npm install --global corepack@latest
