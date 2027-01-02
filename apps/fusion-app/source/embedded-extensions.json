@@ -157,9 +157,9 @@
       "source": {
         "provider": "npm",
         "package": "@kubohiroya/turbowarp-realtime-motion-capture",
-        "version": "0.15.2",
+        "version": "0.16.0",
         "artifact": "dist/turbowarp-realtime-motion-capture.js",
-        "integrity": "sha256-JMu7RT1yZzczeEwYy9J2lWATKkSgPoLjIz/RS6EVbvM=",
+        "integrity": "sha256-LXwsoJyqMZCJA7sPCBfobCkjrk6xWnvH1UGRWCSJ7Lw=",
         "apiManifest": {
           "artifact": "dist/extension-manifest.json",
           "path": "extensions/kubohiroyarealtimemotioncapture.manifest.json",

@@ -8,12 +8,12 @@ import {
   type ServiceCamera,
 } from '../src/contracts.ts';
 import {
-  createCameraModel,
   normalizedFromPixel,
   pixelFromNormalized,
   projectPoint,
   triangulate,
-} from '../src/fusion/geometry.ts';
+} from '@kubohiroya/turbowarp-realtime-motion-capture/fusion';
+import { createCameraModel } from '../src/fusion/camera-model.ts';
 import { FusionEstimator } from '../src/fusion/estimator.ts';
 import { evaluate } from '../src/metrics.ts';
 import { replaySession } from '../src/replay.ts';

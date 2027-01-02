@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { PersonIdentities } from '../src/fusion/identity.ts';
-import type { FusedPerson } from '../src/fusion/types.ts';
+import type { FusedPerson } from '@kubohiroya/turbowarp-realtime-motion-capture/fusion';
 import { COCO_17_KEYPOINT_IDS } from '../src/contracts.ts';
 
 /** A person whose torso centre is at (x, 1, z), seen by the given camera trackers. */
@@ -12,6 +12,7 @@ function person(
 ): FusedPerson {
   return {
     members: views.map(([cameraId, trackingId]) => ({ cameraId, trackingId })),
+    performerId: undefined,
     cameraIds: [...new Set(views.map(([cameraId]) => cameraId))],
     score: 0.9,
     meanReprojectionErrorPx: 1,
