@@ -1,4 +1,7 @@
-import type { FusedPerson, Vector3 } from './types.ts';
+import type {
+  FusedPerson,
+  Vector3,
+} from '@kubohiroya/turbowarp-realtime-motion-capture/fusion';
 
 export interface IdentityOptions {
   /** The fastest a person's torso is taken to move, metres per second. */

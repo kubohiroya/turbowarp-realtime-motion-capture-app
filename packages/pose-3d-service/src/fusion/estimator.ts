@@ -2,8 +2,8 @@
  * `fusion-v0`: the first implementation that estimates, rather than standing figures in a row
  * (#34, stage 3).
  *
- * Two layers, both carried over from `kubohiroya/turbowarp-realtime-motion-capture`'s `src/fusion`,
- * where they were written for the fusion app's own in-page path:
+ * Two layers, both computed by `@kubohiroya/turbowarp-realtime-motion-capture/fusion`, which the
+ * extension's own in-page path uses too:
  *
  * - L0, time alignment: each camera's frames go into a timestamp-ordered ring, and every camera is
  *   resampled at one shared instant a little behind the newest frame. Cameras deliver at their own
@@ -30,19 +30,19 @@ import {
   type ServiceConfiguration,
 } from '../contracts.ts';
 import {
-  fuseSynchronizedSample,
   DEFAULT_FUSION_GEOMETRY_OPTIONS,
-  type FusionGeometryOptions,
-} from './fuse.ts';
-import { createCameraModel, depthOf } from './geometry.ts';
-import {
-  MultiCameraJitterBuffer,
   DEFAULT_JITTER_BUFFER_OPTIONS,
+  MultiCameraJitterBuffer,
+  depthOf,
+  fuseSynchronizedSample,
+  type CameraModel,
+  type FusedPerson,
+  type FusionGeometryOptions,
   type JitterBufferOptions,
-} from './jitter-buffer.ts';
+} from '@kubohiroya/turbowarp-realtime-motion-capture/fusion';
+import { createCameraModel } from './camera-model.ts';
 import { PersonIdentities } from './identity.ts';
 import { JointPrediction } from './prediction.ts';
-import type { CameraModel, FusedPerson } from './types.ts';
 
 export interface FusionOptions {
   readonly buffer: JitterBufferOptions;
